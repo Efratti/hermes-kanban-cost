@@ -264,7 +264,7 @@ def collect_card(board_slug, board_con, task, runs, events_ok, state, rep) -> di
         "card": task["id"], "board": board_slug, "assignee": task["assignee"],
         "title": task["title"],
         "runs": len(runs), "outcomes": dict(sorted(outcomes.items())),
-        "review_rounds": outcomes.get("review_requested", 0),
+        "reviews": outcomes.get("review_requested", 0),
         "changes_requested": outcomes.get("changes_requested", 0),
         "lead_sessions": lead["sessions"],
         "child_sessions": sum(t["sessions"] for t in kids.values()),
@@ -336,7 +336,7 @@ def report(home: Path, board=None, profile=None, card=None, since_ts=None, rep=N
 
 TABLE_COLS = [
     ("card", "card"), ("board", "board"), ("assignee", "assignee"), ("runs", "runs"),
-    ("outcomes", "outcomes"), ("review_rounds", "rev"), ("lead_sessions", "lead"),
+    ("outcomes", "outcomes"), ("reviews", "reviews"), ("lead_sessions", "lead"),
     ("child_sessions_by_model", "child sessions"), ("input_tokens", "input"),
     ("output_tokens", "output"), ("cache_read_tokens", "cache_r"),
     ("cache_write_tokens", "cache_w"), ("reasoning_tokens", "reason"),
@@ -363,7 +363,7 @@ def render(records: list[dict], fmt: str) -> str:
         return json.dumps(records, indent=2, sort_keys=True)
     if fmt == "csv":
         buf = io.StringIO()
-        keys = ["card", "board", "assignee", "title", "runs", "outcomes", "review_rounds",
+        keys = ["card", "board", "assignee", "title", "runs", "outcomes", "reviews",
                 "changes_requested", "lead_sessions", "child_sessions", "child_sessions_by_model",
                 "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens",
                 "reasoning_tokens", "cache_read_share", "cost_usd_known", "unpriced_tokens",

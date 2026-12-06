@@ -72,7 +72,7 @@ class CostReportTests(unittest.TestCase):
         r = self.card("ops", "c_retry")
         self.assertEqual(r["runs"], 3)
         self.assertEqual(r["outcomes"], {"changes_requested": 1, "rate_limited": 1, "review_requested": 1})
-        self.assertEqual(r["review_rounds"], 1)
+        self.assertEqual(r["reviews"], 1)
         self.assertEqual(r["changes_requested"], 1)
         self.assertEqual(r["lead_sessions"], 2)  # reviewer profile session + implementer session
         self.assertAlmostEqual(r["cost_usd_known"], 2.4, places=6)

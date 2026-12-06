@@ -16,7 +16,7 @@ The repository root is also an [Agent Skill](https://agentskills.io/specificatio
 ## Install
 
 ```bash
-git clone <this repository> hermes-kanban-cost
+git clone https://github.com/Efratti/hermes-kanban-cost.git hermes-kanban-cost
 python3 hermes-kanban-cost/scripts/hermes_kanban_cost.py --help
 ```
 
@@ -55,7 +55,7 @@ missing `state.db`, pruned sessions) go to stderr.
 | `card`, `board`, `assignee` | Card id, board slug, card assignee. |
 | `runs` | Number of `task_runs` (attempts, including retries). |
 | `outcomes` | Count per run outcome (`completed`, `review_requested`, `changes_requested`, `rate_limited`, `crashed`, ...; `running` for an open run). |
-| `rev` / `review_rounds` | Runs that ended `review_requested`. JSON/CSV also has `changes_requested`. |
+| `reviews` | Runs that ended `review_requested` (review submissions). JSON/CSV also has `changes_requested`. |
 | `lead` | Worker sessions, including compression continuations. |
 | `child sessions` | Sub-agent sessions per model (`child_sessions_by_model` in JSON/CSV). |
 | `input`, `output`, `cache_r`, `cache_w`, `reason` | Token sums over lead and child sessions. Reasoning tokens are reported separately and not added again. |

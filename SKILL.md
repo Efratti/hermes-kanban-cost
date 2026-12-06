@@ -36,7 +36,7 @@ by start time), `--format table|json|csv`. Warnings go to stderr.
 | Column | Meaning |
 |---|---|
 | `runs` / `outcomes` | task_runs for the card and a count per outcome |
-| `rev` (`review_rounds`) | runs that ended `review_requested`; `changes_requested` is a separate JSON/CSV field |
+| `reviews` | runs that ended `review_requested` (review submissions); `changes_requested` is a separate JSON/CSV field |
 | `lead` | worker sessions (and compression continuations) |
 | `child sessions` | `source='subagent'` sessions, grouped by model |
 | `input`, `output`, `cache_r`, `cache_w`, `reason` | token sums over lead and child sessions |

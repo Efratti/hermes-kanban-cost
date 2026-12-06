@@ -52,7 +52,7 @@ writers emit (all in `hermes_cli/kanban_db.py` unless noted):
   then the reviewer claims a new run (`claim_review_task`). A rejection closes
   that reviewer run as `changes_requested` and the card goes back to the
   implementer, who gets another run.
-- The tool reports `review_rounds` as the count of `review_requested` runs and
+- The tool reports `reviews` as the count of `review_requested` runs (review submissions) and
   `changes_requested` separately.
 - A rate-limited or crashed run is followed by a fresh run for the same card,
   so "runs" counts attempts, not hand-offs.
